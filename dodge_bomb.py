@@ -15,16 +15,17 @@ DELTA={
 }
 
 def gameover(screen: pg.Surface) -> None:
-    cover_img=pg.Surface((WIDTH,HEIGHT))
+    cover_img=pg.Surface((WIDTH,HEIGHT))#黒い矩形
     # pg.Rect(0,0,WIDTH,HEIGHT)
     cover_img.fill((0, 0, 0))
     cover_img.set_alpha(100)
     screen.blit(cover_img,(0,0))
-    fonto = pg.font.Font(None, 80)
+
+    fonto = pg.font.Font(None, 80)#白文字のフォント
     txt = fonto.render("Game Over",True, (255, 255, 255))
     screen.blit(txt, [300, 200])
 
-    bg_png = pg.image.load("fig/8.png")  
+    bg_png = pg.image.load("fig/8.png")#こうかとんSurface
     kk2_rct=bg_png.get_rect()
     kk2_rct.center=179,190
     screen.blit(bg_png,kk2_rct)

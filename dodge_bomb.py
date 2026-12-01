@@ -2,6 +2,7 @@ import os
 import random
 import sys
 import pygame as pg
+import time
 
 WIDTH, HEIGHT = 1100, 650
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
@@ -12,6 +13,23 @@ DELTA={
     pg.K_LEFT:(-5,0),
     pg.K_RIGHT:(+5,0),
 }
+
+def gameover(screen: pg.Surface) -> None:
+    cover_img=pg.Surface((WIDTH,HEIGHT))
+    # pg.Rect(0,0,WIDTH,HEIGHT)
+    cover_img.fill((0, 0, 0))
+    cover_img.set_alpha(100)
+    screen.blit(cover_img,(0,0))
+    fonto = pg.font.Font(None, 80)
+    txt = fonto.render("Game Over",True, (255, 255, 255))
+    screen.blit(txt, [300, 200])
+
+    bg_png = pg.image.load("fig/8.png")  
+    kk2_rct=bg_png.get_rect()
+    kk2_rct.center=179,190
+    screen.blit(bg_png,kk2_rct)
+    return None
+
 
 def check_bound(rct:pg.Rect) -> tuple[bool,bool]:
     """
@@ -29,7 +47,7 @@ def check_bound(rct:pg.Rect) -> tuple[bool,bool]:
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))
-    bg_img = pg.image.load("fig/pg_bg.jpg")    
+    bg_img = pg.image.load("fig/pg_bg.jpg")   
     kk_img = pg.transform.rotozoom(pg.image.load("fig/3.png"), 0, 0.9)
     kk_rct = kk_img.get_rect()
     kk_rct.center = 300, 200
@@ -40,15 +58,20 @@ def main():
     bb_rct.centerx =random.randint(0,WIDTH)
     bb_rct.centery=random.randint(0,HEIGHT)
     vx,vy = +5,+5
+    
     clock = pg.time.Clock()
     tmr = 0
     while True:
         for event in pg.event.get():
             if event.type == pg.QUIT: 
                 return
+        
 
         if kk_rct.colliderect(bb_rct):  # こうかとんと爆弾がぶつかったら
+            gameover(screen)
+            pg.display.update()
             print("ゲームオーバー")
+            time.sleep(5)
             return  # ゲームオーバー
         screen.blit(bg_img, [0, 0]) 
 
